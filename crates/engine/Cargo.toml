@@ -1,0 +1,25 @@
+[package]
+name = "wyvern-live-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+assert_no_alloc = "1.1"
+blake3 = "1"
+bytemuck = "1"
+cpal = "0.18"
+rtrb = "0.4"
+rubato = "5"
+symphonia = { version = "0.6", features = ["aac", "aiff", "alac", "isomp4", "mp3"] }
+tempfile = "3"
+thiserror = "2"
+wyvern-live-show = { path = "../show" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+cpal = { version = "0.18", features = ["realtime-dbus"] }
+
+[dev-dependencies]
+hound = "3.5"
