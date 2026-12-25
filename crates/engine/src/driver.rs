@@ -238,10 +238,17 @@ pub fn supervise(
                 None
             }
             Ok(Event::Close) | Err(RecvTimeoutError::Disconnected) => return,
-            Err(RecvTimeoutError::Timeout) => stream
-                .as_ref()
-                .filter(|s| s.2.elapsed() > SLOWEST_START && !stage.playing.load(Acquire))
-                .map(|_| "the audio device has stopped".into()),
+            Err(RecvTimeoutError::Timeout) => match &stream {
+                Some((_, name, _)) if stage.playing.load(Acquire) => {
+                    // Whatever the device complained of has passed.
+                    set(Some(name.clone()), None);
+                    None
+                }
+                Some((.., opened)) if opened.elapsed() > SLOWEST_START => {
+                    Some("the audio device has stopped".into())
+                }
+                _ => None,
+            },
         };
         if let Some(why) = lost.filter(|_| stream.is_some()) {
             stage.current.store(0, Release);

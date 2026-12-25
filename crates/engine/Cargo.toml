@@ -19,7 +19,7 @@ thiserror = "2"
 wyvern-live-show = { path = "../show" }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-cpal = { version = "0.18", features = ["realtime"] }
+cpal = { version = "0.18", features = ["realtime-dbus"] }
 
 [dev-dependencies]
 hound = "3.5"
